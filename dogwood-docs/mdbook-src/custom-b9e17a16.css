@@ -10,6 +10,16 @@
   display: none !important;
 }
 
+/* Articles are listed in the sidebar (under "Blog Posts") but are not part of
+   the guide's reading order, so hide the previous/next chapter arrows on and
+   around them. */
+.nav-chapters[href*="articles/"],
+.mobile-nav-chapters[href*="articles/"],
+body:has(#mdbook-sidebar a.active[href*="articles/"]) .nav-chapters,
+body:has(#mdbook-sidebar a.active[href*="articles/"]) .mobile-nav-chapters {
+  display: none !important;
+}
+
 /* Table row spacing */
 table td, table th {
   padding: 0.75em 1em;
